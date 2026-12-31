@@ -13,8 +13,8 @@ It includes third-party parts under their own licences:
   ui/fonts/OFL-PaperMono.txt. Copyright 2025 The Paper-Mono Project Authors.
 - Covered By Your Grace (ui/fonts/CoveredByYourGrace.woff2), SIL Open Font License 1.1:
   ui/fonts/OFL-CoveredByYourGrace.txt. Copyright (c) 2010, Kimberly Geswein.
-- The drawings of the canvas (ui/empty-board.png, ui/torn.png, ui/art/) were made for freym: Copyright 2026 the
-  freym authors, Apache License 2.0, as the code.
+- The drawings of the canvas (ui/empty-board.png, ui/torn.png, ui/art/) and the pictures in docs/ were made for
+  freym: Copyright 2026 the freym authors, Apache License 2.0, as the code.
 
 The files of the agents' logos (ui/icons/agents/) are from Lobe Icons, MIT License, Copyright (c) 2023
 LobeHub: ui/icons/agents/LICENSE. The names and logos of Claude, Codex and Antigravity belong to their
