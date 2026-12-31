@@ -1,0 +1,14 @@
+.fi-icon { flex: none; transform-box: view-box; transform-origin: 50% 50%; }
+@keyframes fi-nudge {
+  0% { transform: none; }
+  35% { transform: translateY(-1px) rotate(-6deg) scale(1.06); }
+  70% { transform: translateY(0.3px) rotate(2deg) scale(0.99); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fi-icon[data-play] { animation: fi-nudge 0.42s cubic-bezier(0.3, 0, 0.2, 1); }
+  :is(button, a, [role="button"], label):focus-visible .fi-icon[data-animate="hover"] { animation: fi-nudge 0.42s cubic-bezier(0.3, 0, 0.2, 1); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(button, a, [role="button"], label):hover .fi-icon[data-animate="hover"] { animation: fi-nudge 0.42s cubic-bezier(0.3, 0, 0.2, 1); }
+}

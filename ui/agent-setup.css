@@ -1,0 +1,174 @@
+/* 02D · Mac Agent Connection Sidebar + 12E approved typography/spacing + 11B tabs */
+.ac-head .bd-ag-tab { padding-inline: 14px; line-height: 1.35; cursor: pointer; }
+.ac-head .bd-ag-tab:disabled { cursor: default; opacity: 1; }
+.ac-head .bd-ag-tab svg { transform: rotate(180deg); }
+.ac-text {
+  position: relative; display: inline-flex; gap: var(--space-sm); align-items: center;
+  height: var(--control-compact); padding: 0 12px; background: none; color: var(--dim); border-radius: 8px; border: 0;
+  font: var(--type-action); margin-bottom: 4px; /* on the middle line of a tab: (36 - 28) / 2 */ white-space: nowrap;
+}
+.ac-text > svg { width: var(--icon-inline); height: var(--icon-inline); }
+.ac-text[aria-label]:has(> svg:only-child) { min-width: var(--control-compact); padding: 0 7px; justify-content: center; }
+.ac-text:hover { background: var(--fill); color: var(--text); }
+.ac-text:disabled { cursor: wait; }
+.ac-manage { margin-left: 0; margin-right: 2px; }
+.ac-menu { width: 100%; padding-left: 33px; /* the names of the agents start here: 9 + the 16 px logo + 8 */ color: var(--text); }
+.ac-logo { display: block; object-fit: contain; flex: none; }
+.ac-body { padding: 0 24px; container-type: inline-size; }
+.ac-content { max-width: 430px; margin: auto; padding: clamp(18px, 4vh, 46px) 0 22px; color: var(--text); }
+.ac-content h1, .ac-ready h1 { font: var(--type-title); margin: 0; }
+.ac-content h2 { font: 500 14px/20px var(--chrome-font); margin: 0; }
+.ac-content p, .ac-ready p { font: var(--type-detail); color: var(--dim); margin: var(--space-sm) 0 0; }
+.ac-intro { text-align: center; }
+.ac-cable { display: block; width: var(--art-connection); height: auto; margin: 0 auto 14px; }
+.ac-intro p { margin: 8px auto 0; max-width: 352px; text-wrap: pretty; font: var(--type-body); }
+.ac-options { margin: 26px 0 22px; }
+.ac-row { display: flex; align-items: center; gap: var(--space-lg); min-height: 78px; padding: 11px 0; }
+.ac-copy { flex: 1; min-width: 0; }
+.ac-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); font: var(--type-row); color: var(--text); }
+.ac-state {
+  display: inline-flex; align-items: center; gap: 4px; height: 19px; padding: 0 6px;
+  border-radius: 5px; font: 400 11px/1 var(--board-font); white-space: nowrap;
+}
+.ac-state.ok { padding-left: 5px; background: #eaf6ee; color: var(--status-live); }
+.ac-state.pending { background: var(--accent-soft); color: var(--text); }
+.ac-state.absent { background: transparent; color: var(--dim); border: 1px dashed #d5d5d5; }
+.ac-state.busy { padding-left: 5px; background: var(--fill); color: var(--text); }
+.ac-state.err { padding-left: 5px; background: var(--accent-soft); color: var(--text); box-shadow: inset 0 0 0 1px #f1c9bb; }
+.ac-state-ico { flex: none; display: block; }
+.ac-state .bd-spin { width: 9.5px; height: 9.5px; }
+.ac-meta { font: var(--type-detail); margin-top: var(--space-xs); color: var(--dim); text-wrap: pretty; }
+.ac-row .bd-ag-btn { min-width: 74px; justify-content: center; border-color: var(--hair); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
+.ac-row .bd-ag-btn.primary { border-color: transparent; box-shadow: var(--pill-edge); }
+.ac-explain { padding: 17px 18px 19px; background: var(--canvas); border-radius: var(--radius); }
+.ac-explain h2 { font: var(--type-action); color: var(--text); }
+.ac-explain h2:not(:first-child) { margin-top: 15px; }
+.ac-explain p { font: var(--type-detail); margin-top: 4px; }
+.ac-terminal { margin-top: 16px; }
+.ac-terminal summary { cursor: pointer; display: flex; align-items: center; gap: 8px; color: var(--dim); padding: 10px 3px; font: var(--type-action); }
+.ac-terminal summary:hover { color: var(--text); }
+.ac-terminal summary::-webkit-details-marker { display: none; }
+.ac-terminal summary svg:last-child { margin-left: auto; }
+.ac-terminal[open] summary svg:last-child { transform: rotate(90deg); }
+.ac-terminal p { padding: 0 4px; font: var(--type-detail); }
+.ac-details { padding-top: 9px; }
+.ac-details .ac-logo { margin-bottom: 17px; }
+.ac-details ol { padding: 0; margin: 34px 0 24px; list-style: none; }
+.ac-stage { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: start; gap: var(--space-lg); padding-bottom: 30px; position: relative; }
+.ac-stage:not(:last-child)::before { content: ""; position: absolute; left: 12.5px; width: 1px; background: var(--hair); top: 31px; bottom: 5px; }
+.ac-stage:last-child { padding-bottom: 0; }
+.ac-number { border-radius: 50%; background: var(--fill); display: grid; place-items: center; width: 26px; height: 26px; font-weight: 500; }
+.ac-stage.done .ac-number { background: #e9f7ee; color: var(--status-live); }
+.ac-stage.now .ac-number { background: var(--active-ink); color: #fff; }
+.ac-stage.later { color: var(--dim); }
+.ac-stage h2 { margin: 2px 0 0; font: var(--type-row); color: var(--text); }
+.ac-stage p { margin-top: 6px; text-wrap: pretty; }
+.ac-stage p[role="alert"] { color: var(--accent-text); }
+.ac-stage .bd-ag-actions, .ac-stage .bd-ag-btn { margin: 15px 6px 0 0; }
+.ac-stage .bd-ag-actions .bd-ag-btn { margin: 0; }
+.ac-stage .bd-spin { margin-right: 6px; }
+.ac-content .ac-fine { padding: 14px 16px; border-radius: 13px; background: var(--canvas); font: var(--type-detail); margin-top: 32px; }
+.ac-folder { display: flex; align-items: center; gap: var(--space-row); margin: 14px 0 17px; background: var(--fill); border-radius: 10px; padding: 10px 12px; font-weight: 500; }
+.ac-stage label { display: flex; gap: 8px; margin: 6px 0 12px; font-weight: 500; cursor: pointer; }
+.ac-stage label small { font: var(--type-caption); margin-top: var(--space-xs); color: var(--dim); display: block; }
+.ac-stage input[type="radio"] { margin: 3px 0 0; width: 14px; height: 14px; accent-color: var(--active-ink); }
+.ac-content .ac-notice { margin: 0 auto 12px; text-align: center; font: var(--type-detail); }
+.ac-ready { text-align: center; margin: auto; padding: 28px 16px; max-width: 100%; box-sizing: border-box; }
+.ac-ready .ac-logo { margin: 0 auto 16px; }
+.ac-ready h1 { font: var(--type-section); }
+.ac-ready p { text-wrap: pretty; overflow-wrap: anywhere; }
+.ac-ready p + p { margin: 24px auto 12px; }
+.ac-ready .bd-ag-btn { margin: 3px; max-width: 100%; }
+.ac-link {
+  display: block; font: var(--type-action); padding: 0; border: 0; color: var(--text);
+  margin-top: 10px; text-decoration: underline; text-decoration-color: var(--faint);
+  text-underline-offset: 3px; background: none;
+}
+.ac-link:hover { text-decoration-color: currentColor; }
+.ac-row[data-id="codex"] .ac-logo,
+.ac-details[data-id="codex"] .ac-logo,
+.ac-ready[data-id="codex"] .ac-logo { transform: scale(1.23); }
+
+/* 02E · The first agent of this Mac is connected (ui/AgentConnects.tsx): the box is the agent's mark, the picture stands over it
+   in the free space around, so nothing below moves. These rules alone are the last picture of the story. */
+.ac-connects { position: relative; width: 42px; height: 42px; margin: 0 auto 16px; pointer-events: none; }
+.ac-art {
+  --u: calc(var(--art-connection) / 360); /* one unit of the drawing, 360 × 142 */
+  position: absolute; left: 50%; top: 50%; width: var(--art-connection); height: calc(142 * var(--u));
+  transform: translate(-50%, -50%); visibility: hidden; /* until its pictures are here */
+}
+.ac-art [style] { position: absolute; display: block; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+.ac-art .ac-clip { overflow: hidden; }
+.ac-art div > img:only-child:not([style]) { display: block; width: 100%; height: 100%; }
+.ac-art rect { fill: #101112; }
+.ac-art path { fill: none; stroke: #f6f3eb; stroke-width: 61; stroke-linejoin: round; }
+.ac-art [data-part="outline"], .ac-art [data-part="loop"], .ac-art [data-part="shade"], .ac-art [data-part="sparks"], .ac-art [data-part="dash"] { opacity: 0; }
+.ac-art [data-part="plug"] { transform: translateX(calc(32 / 33 * 100%)); }
+.ac-art [data-part="prongs"] { transform: translateX(calc(32 / 14 * 100%)); }
+.ac-art [data-part="film"] { transform: translate(calc(-200% / 3), calc(-1000% / 11)); }
+
+@container (max-width: 330px) {
+  .ac-intro p { font: var(--type-detail); }
+  .ac-row { gap: var(--space-row); min-height: 71px; }
+  .ac-row .ac-logo { width: var(--icon-large); height: var(--icon-large); }
+  .ac-state { padding: 0 5px; }
+  .ac-options { margin: 19px 0; }
+  .ac-cable { width: 176px; height: auto; margin-bottom: 12px; }
+  .ac-explain { padding: 14px; }
+}
+
+/* 11B · Agent sidebar tabs: brand icon left, status dot/spinner after label */
+.bd-ag-tab { padding: 0 7px 0 9px; gap: 6px; }
+/* The names stay readable: a tab keeps room for its logo, the start of its name and its mark; then the row scrolls.
+   Only the open tab has room for its ×; on the others it stands over the mark while the pointer is there. */
+.bd-ag-tabs > .bd-ag-tab { min-width: 88px; }
+.bd-ag-tabs > .bd-ag-tab.on { min-width: 112px; }
+/* the sources of References have a word only: on a phone the last one was cut off */
+.refsrc-head .bd-ag-tabs > .bd-ag-tab { min-width: 0; }
+.bd-ag-tabs > .bd-ag-tab.pinned { min-width: 0; }
+.bd-ag-tabs > .bd-ag-tab:not(.on) .bd-ag-tab-x { position: absolute; right: 4px; background: var(--fill); }
+.bd-ag-tab .bd-agent-glyph { width: 13px; height: 13px; }
+.bd-ag-tab .bd-agent-glyph[data-agent="codex"] { width: 16px; height: 16px; margin: -1px -1px -1px 0; }
+.bd-ag-tab .bd-ag-dot { width: 6.5px; height: 6.5px; margin-left: 1px; }
+.bd-ag-tab .bd-spin { width: 10px; height: 10px; margin-left: 1px; }
+.bd-ag-dot.idle { background: #c8c8c8; }
+
+/* 02B · Board Recovery 3-step centered flow */
+.bd-recover-wrap {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  width: min(100%, 460px); gap: var(--space-lg);
+  pointer-events: auto; /* .bd-empty lets the mouse through to the canvas; here the buttons are the page */
+}
+.bd-recover-wrap img { width: 92px; height: auto; margin-bottom: 4px; }
+.bd-recover-wrap h1 { font: var(--type-title); margin: 0; color: var(--text); text-wrap: balance; }
+.bd-recover-wrap p { font: var(--type-body); color: var(--dim); margin: 0; text-wrap: pretty; }
+.bd-recover-wrap h1 + p { max-width: 440px; margin-top: -2px; }
+.bd-recover-wrap p code { font: 400 13px/1.5 var(--board-font); padding: 1px var(--space-sm); border-radius: 5px; }
+/* no folder access: the card of 02C is a full page here, in the middle as the other two */
+.bd-recover-wrap .bd-rec-card { width: 100%; padding: 0; align-items: center; }
+.bd-recover-wrap .bd-rec-art { width: 114px; height: 76px; object-position: center; }
+.bd-recover-wrap .bd-rec-title { font: var(--type-title); }
+.bd-recover-wrap .bd-rec-acts { justify-content: center; margin-top: var(--space-lg); }
+.bd-recover-code, .bd-recover-card {
+  width: 100%; text-align: left; padding: var(--space-lg) var(--space-xl); border-radius: 12px;
+  background: var(--panel); border: 1px solid var(--hair);
+}
+.bd-recover-code, .bd-recover-card time { font: 400 13px/1.5 var(--board-font); }
+.bd-recover-code { color: var(--dim); overflow-wrap: anywhere; }
+.bd-recover-card { display: flex; flex-direction: column; gap: var(--space-sm); color: var(--text); }
+.bd-recover-card p { color: var(--text); }
+.bd-recover-acts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-row); margin-top: var(--space-lg); }
+.bd-recover-acts .bd-action-btn { padding-inline: var(--space-xl); }
+.bd-recover-acts .bd-action-btn.soft { font: var(--type-action); }
+@media (max-width: 720px) { .bd-recover-acts .bd-action-btn.soft { min-height: 38px; } }
+@media (max-width: 520px) { .bd-recover-acts .bd-action-btn { min-height: var(--control-touch); } }
+.bd-recover-link {
+  background: none; border: 0; margin-top: -4px; padding: var(--space-md); color: var(--dim);
+  font: var(--type-action); text-decoration: underline; text-underline-offset: 3px;
+}
+.bd-recover-link:hover { color: var(--text); }
+/* a finger: the size from before the 28 px of the Mac (12G) */
+@media (max-width: 720px) {
+  .ac-row .bd-ag-btn { height: 32px; }
+  .ac-stage .bd-ag-btn { height: 34px; padding-inline: 16px; }
+}

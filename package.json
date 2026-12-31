@@ -1,0 +1,52 @@
+{
+  "name": "freym",
+  "version": "0.7.0",
+  "private": true,
+  "description": "A local canvas for HTML artifacts, controlled from the command line",
+  "license": "Apache-2.0",
+  "homepage": "https://freym.design",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/freym-design/canvas.git"
+  },
+  "bugs": {
+    "url": "https://github.com/freym-design/canvas/issues"
+  },
+  "type": "module",
+  "bin": {
+    "freym": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "ui-dist",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "npm run build:cli && npm run build:ui",
+    "build:cli": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "build:ui": "vite build && vite build -c vite.ssr.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p ui/tsconfig.json",
+    "test": "npm run build:cli && node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3",
+    "parse5": "8.1.1",
+    "perfect-freehand": "^1.2.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "@xyflow/react": "^12.10.2",
+    "esbuild": "^0.21.5",
+    "happy-dom": "21.0.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.4.5",
+    "vite": "^5.4.2"
+  }
+}

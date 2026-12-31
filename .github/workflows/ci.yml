@@ -1,0 +1,57 @@
+# Typecheck, build and test on every push to main and every pull request.
+# macOS is the platform freym is made on (sips, Chrome); on Linux the tests report but do not block
+# until the tests are known to pass there (README «Platforms»). The actions are pinned to a commit: a tag can move.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+        node: [22]
+    env:
+      # Tests make their own temporary homes; this one keeps anything else off the runner's home.
+      BOARD_HOME: ${{ github.workspace }}/../board-home
+      FREYM_AUTO_UPDATE: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      # One file at a time. A file that fails runs once more: many tests wait for a server, and a small runner can be late.
+      - name: Tests (on Linux they report, they do not block)
+        continue-on-error: ${{ matrix.os == 'ubuntu-latest' }}
+        run: |
+          again=""
+          for f in $(grep -L 'openTab' test/*.test.mjs); do node --test "$f" || again="$again $f"; done
+          failed=""
+          for f in $again; do echo "::group::once more: $f"; node --test "$f" || failed="$failed $f"; echo "::endgroup::"; done
+          [ -z "$failed" ] || { echo "::warning::These test files failed two times:$failed"; exit 1; }
+      # These drive a real Chrome with a real mouse and wait 8 seconds for an answer. A small runner is often too slow for
+      # some of them, so they report and do not block. On a Mac they must pass: run them there before a pull request.
+      - name: Tests in a real Chrome (they report, they do not block)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: node --test --test-concurrency=1 $(grep -l 'openTab' test/*.test.mjs) || { echo '::warning::Some tests in a real Chrome failed. Run them on your Mac.'; exit 1; }

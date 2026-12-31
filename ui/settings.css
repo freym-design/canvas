@@ -1,0 +1,9 @@
+/* The settings page (SettingsModal.tsx): the lines that only this page has. The rest is in panels.css. */
+.bd-settings-say {
+  margin: 0 0 var(--space-xl);
+  color: var(--dim);
+  font: var(--type-body);
+}
+.preferences + .bd-settings-say {
+  margin: var(--space-lg) 0 0;
+}
